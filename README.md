@@ -80,8 +80,9 @@ Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou à
 
 ## 📧 Contact
 
-Pour toute question ou suggestion, veuillez contacter [votre email].
-
+Pour toute question ou suggestion, voici nos contacts :
+E-mail : agondanoumarius3@gmail.com
+Téléphone : +229 0168532046 
 ---
 
-Développé avec ❤️ par [Votre Nom]
+Développé avec ❤️ par Marius AGONDANOU
