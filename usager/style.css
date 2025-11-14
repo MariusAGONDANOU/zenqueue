@@ -1,0 +1,1402 @@
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff00cc;
+            --text: #2c3e50;
+            --light: #f8f9fa;
+            --dark: #16213e;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --btp-color: linear-gradient(135deg, #FF7E5F, #FEB47B);
+            --commerce-color: linear-gradient(135deg, #6A11CB, #2575FC);
+            --assurance-color: linear-gradient(135deg, #11998E, #38EF7D);
+            --stylisme-color: linear-gradient(135deg, #FF00CC, #333399);
+            --agro-color: linear-gradient(135deg, #FDC830, #F37335);
+            --sidebar-width: 280px;
+            --border-radius: 12px;
+            --card-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            transition: background 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #f8f9fa;
+            --light: #1e1e1e;
+            --text: #f8f9fa;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Contenu principal */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+            margin-left: var(--sidebar-width);
+            background: var(--light);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .content-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .dark-mode .content-container {
+            background: var(--dark);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .page-title p {
+            color: #95a5a6;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .dark-mode .page-title p {
+            color: #b2b2b2;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .theme-toggle, .notification-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            color: var(--text);
+        }
+
+        .dark-mode .theme-toggle,
+        .dark-mode .notification-btn {
+            background: #2c2c2c;
+            color: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .notification-btn {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 18px;
+            height: 18px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--light);
+            font-weight: bold;
+        }
+
+        .dark-mode .notification-badge {
+            border-color: var(--dark);
+        }
+
+        /* Carte de bienvenue */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.2);
+        }
+
+        .welcome-text h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .welcome-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            max-width: 80%;
+        }
+
+        .welcome-icon {
+            font-size: 2.5rem;
+            opacity: 0.2;
+        }
+
+        /* Sélection de branche */
+        .branch-selection {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .section-title a {
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .section-title a:hover {
+            color: var(--secondary);
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .branch-card {
+            background: var(--light-mode);
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            border: none;
+            min-height: 220px;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .branch-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .branch-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+        }
+
+        .branch-services {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .branch-service {
+            font-size: 0.75rem;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .branch-service:last-child {
+            border-bottom: none;
+        }
+
+        .branch-service i {
+            color: var(--primary);
+            font-size: 0.6rem;
+        }
+
+        .dark-mode .branch-service {
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        /* Réservations */
+        .reservations-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .reservations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .ticket-card {
+            background: var(--light-mode);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .ticket-header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .ticket-body {
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .ticket-info {
+            flex: 1;
+        }
+
+        .ticket-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+
+        .ticket-info i {
+            color: var(--primary);
+            width: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .ticket-qr {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .ticket-qr {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .ticket-qr img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .ticket-status {
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.03);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.8rem;
+        }
+
+        .dark-mode .ticket-status {
+            background: rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-container {
+            height: 6px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 3px;
+            margin-bottom: 0.6rem;
+            overflow: hidden;
+        }
+
+        .dark-mode .progress-container {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .status-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text);
+        }
+
+        .ticket-actions {
+            display: flex;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .ticket-actions {
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ticket-actions button {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .ticket-actions button:hover {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .dark-mode .ticket-actions button:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-cancel {
+            color: var(--danger);
+        }
+
+        .btn-share {
+            color: var(--primary);
+        }
+
+        /* Modal de réservation */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .reservation-modal {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s;
+        }
+
+        .dark-mode .reservation-modal {
+            background: var(--dark);
+        }
+
+        .modal-header {
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--light-mode);
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .dark-mode .form-group select, 
+        .dark-mode .form-group input {
+            background: #2c2c2c;
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .time-slot {
+            padding: 0.8rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--light-mode);
+            font-size: 0.85rem;
+        }
+
+        .dark-mode .time-slot {
+            background: #2c2c2c;
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .time-slot:hover {
+            border-color: currentColor;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .time-slot:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .time-slot.selected {
+            background: currentColor;
+            color: white;
+            border-color: currentColor;
+        }
+
+        .submit-reservation {
+            color: white;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-reservation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.2rem;
+            }
+            
+            .welcome-text p {
+                max-width: 100%;
+                margin-bottom: 0.8rem;
+            }
+            
+            .welcome-icon {
+                margin-top: 0.5rem;
+                font-size: 2rem;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .branch-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .reservations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+            
+            .ticket-body {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .ticket-qr {
+                align-self: center;
+            }
+            
+            .modal-body {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .branch-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .content-container {
+                padding: 1rem;
+            }
+            
+            .welcome-text h2 {
+                font-size: 1.1rem;
+            }
+            
+            .welcome-text p {
+                font-size: 0.8rem;
+            }
+        }
+  /* Styles pour les icônes d'agence */
+.branch-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    background: var(--commerce-color); /* Couleur par défaut */
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    pointer-events: none;
+}
+
+/* Vous pouvez aussi définir des couleurs spécifiques par type d'agence si nécessaire */
+.branch-card[data-agency-type="btp"] .branch-icon {
+    background: var(--btp-color);
+}
+.branch-card[data-agency-type="commerce"] .branch-icon {
+    background: var(--commerce-color);
+}
+.branch-card[data-agency-type="assurance"] .branch-icon {
+    background: var(--assurance-color);
+}
+/* etc. *//* Styles pour les tickets de réservation */
+.ticket-card {
+    background: var(--light-mode);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.ticket-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.ticket-header {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.ticket-body {
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.ticket-info {
+    flex: 1;
+}
+
+.ticket-info p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+.ticket-info i {
+    color: var(--primary);
+    width: 16px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.ticket-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: rgba(0,0,0,0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.ticket-status {
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.ticket-actions {
+    display: flex;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.ticket-actions button {
+    flex: 1;
+    padding: 0.7rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 500;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+    color: var(--text);
+}
+
+.btn-cancel {
+    color: var(--danger);
+}
+
+/* Styles pour les badges de statut */
+.bg-green-100 { background-color: #d1fae5; }
+.text-green-800 { color: #065f46; }
+.bg-red-100 { background-color: #fee2e2; }
+.text-red-800 { color: #991b1b; }
+.bg-yellow-100 { background-color: #fef3c7; }
+.text-yellow-800 { color: #92400e; }
+.bg-blue-100 { background-color: #dbeafe; }
+.text-blue-800 { color: #1e40af; }
+/* Styles pour les icônes d'agence avec dégradés */
+.branch-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    background: var(--commerce-color); /* Dégradé par défaut */
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Couleurs spécifiques pour chaque type d'agence */
+.branch-card[data-agency-type="btp"] .branch-icon {
+    background: var(--btp-color);
+}
+.branch-card[data-agency-type="commerce"] .branch-icon {
+    background: var(--commerce-color);
+}
+.branch-card[data-agency-type="assurance"] .branch-icon {
+    background: var(--assurance-color);
+}
+.branch-card[data-agency-type="stylisme"] .branch-icon {
+    background: var(--stylisme-color);
+}
+.branch-card[data-agency-type="agro"] .branch-icon {
+    background: var(--agro-color);
+}
+
+/* Animation au survol */
+.branch-card:hover .branch-icon {
+    transform: rotate(10deg) scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Styles pour les cartes */
+.branch-card {
+    background: var(--light-mode);
+    border-radius: var(--border-radius);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--card-shadow);
+    border: none;
+    min-height: 220px;
+}
+
+.branch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.branch-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+}
+
+.branch-services {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.branch-service {
+    font-size: 0.75rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.branch-service:last-child {
+    border-bottom: none;
+}
+
+.branch-service i {
+    color: var(--primary);
+    font-size: 0.6rem;
+}
+
+.dark-mode .branch-service {
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+/* Styles pour les en-têtes de modale avec dégradés */
+.modal-header {
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.modal-header.btp-header {
+    background: var(--btp-color);
+}
+.modal-header.commerce-header {
+    background: var(--commerce-color);
+}
+.modal-header.assurance-header {
+    background: var(--assurance-color);
+}
+.modal-header.stylisme-header {
+    background: var(--stylisme-color);
+}
+.modal-header.agro-header {
+    background: var(--agro-color);
+}
+
+/* Styles pour les icônes d'agence */
+.branch-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    background: var(--commerce-color);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.branch-card[data-agency-type="btp"] .branch-icon {
+    background: var(--btp-color);
+}
+.branch-card[data-agency-type="commerce"] .branch-icon {
+    background: var(--commerce-color);
+}
+.branch-card[data-agency-type="assurance"] .branch-icon {
+    background: var(--assurance-color);
+}
+.branch-card[data-agency-type="stylisme"] .branch-icon {
+    background: var(--stylisme-color);
+}
+.branch-card[data-agency-type="agro"] .branch-icon {
+    background: var(--agro-color);
+}
+
+/* Styles pour les statuts */
+.status-pending {
+    color: var(--primary);
+    background-color: rgba(106, 17, 203, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.status-completed {
+    color: var(--success);
+    background-color: rgba(46, 204, 113, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.status-cancelled {
+    color: var(--danger);
+    background-color: rgba(231, 76, 60, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.status-absent {
+    color: var(--warning);
+    background-color: rgba(243, 156, 18, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.status-default {
+    color: var(--text);
+    background-color: rgba(149, 165, 166, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+/* Boutons supplémentaires */
+.btn-download {
+    color: var(--primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 500;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.btn-rate {
+    color: var(--warning);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 500;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.btn-download:hover, .btn-rate:hover {
+    opacity: 0.8;
+}
+
+/* Message d'erreur */
+.error-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--danger);
+    text-align: center;
+}
+
+.error-message i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.error-message p {
+    font-weight: 500;
+}
+
+.branch-services button {
+    width: 100%;
+    padding: 0.3rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.branch-services button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    opacity: 0.9;
+}
+
+.branch-services button i {
+    font-size: 0.9rem;
+}
+
+/* Pour le mode sombre */
+.dark-mode .branch-services button {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.dark-mode .branch-services button:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+
+/* Mobile First Approach */
+
+/* Petits écrans (jusqu'à 576px) */
+@media (max-width: 576px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 0.8rem;
+        margin-left: 0;
+        padding-top: 60px; /* Espace pour le bouton menu mobile */
+    }
+
+    .content-container {
+        padding: 0.8rem;
+        border-radius: 0;
+    }
+
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .welcome-icon {
+        margin-top: 1rem;
+        font-size: 2rem;
+    }
+
+    .branch-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .branch-card {
+        padding: 1rem;
+    }
+
+    .branch-icon {
+        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+    }
+
+    .reservations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Modals */
+    .reservation-modal {
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        padding: 1rem;
+    }
+
+    .modal-body {
+        padding: 1rem;
+    }
+}
+
+/* Tablettes (576px - 768px) */
+@media (min-width: 576px) and (max-width: 768px) {
+    .branch-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reservations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reservation-modal {
+        width: 85%;
+    }
+}
+
+/* Tablettes paysage (768px - 992px) */
+@media (min-width: 768px) and (max-width: 992px) {
+    .branch-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reservations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Écrans moyens (992px - 1200px) */
+@media (min-width: 992px) and (max-width: 1200px) {
+    .branch-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Très petits écrans (moins de 400px) */
+@media (max-width: 400px) {
+    .branch-card h3 {
+        font-size: 1rem;
+    }
+
+    .branch-service {
+        font-size: 0.8rem;
+    }
+
+    .branch-card button {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .reservation-card {
+        padding: 0.8rem;
+    }
+
+    .reservation-info {
+        font-size: 0.8rem;
+    }
+
+    .reservation-actions button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Orientation paysage sur mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .reservation-modal {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+}
+
+/* Améliorations spécifiques pour le menu mobile */
+.mobile-menu-btn {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+@media (min-width: 992px) {
+    .mobile-menu-btn {
+        display: none;
+    }
+}
+
+/* Ajustements pour les cartes de réservation */
+@media (max-width: 768px) {
+    .reservation-card {
+        flex-direction: column;
+    }
+
+    .reservation-actions {
+        margin-top: 1rem;
+        justify-content: flex-start;
+    }
+}
+
+/* Ajustements pour les modals sur petits écrans */
+@media (max-width: 576px) {
+    .modal-body {
+        padding: 0.8rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.8rem;
+    }
+
+    .form-control {
+        padding: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Correction pour les éléments flex en mobile */
+@media (max-width: 768px) {
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .welcome-icon {
+        margin-top: 1rem;
+    }
+}
+
+/* Optimisation des boutons d'action */
+@media (max-width: 576px) {
+    .action-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Ajustement des polices pour petits écrans */
+@media (max-width: 400px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .page-title p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Amélioration de la lisibilité en mode sombre sur mobile */
+@media (max-width: 768px) {
+    .dark-mode .branch-card {
+        background: #2c2c2c;
+        border: 1px solid #444;
+    }
+
+    .dark-mode .reservation-card {
+        background: #2c2c2c;
+    }
+}
+
+/* Correction pour les éléments en position fixed */
+@media (max-width: 576px) {
+    .modal-overlay {
+        align-items: flex-start;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+}
+
+/* Optimisation des marges et paddings */
+@media (max-width: 768px) {
+    .section-title {
+        margin-bottom: 1rem;
+    }
+
+    .content-container {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Dans votre CSS */
+.mobile-menu-btn {
+    display: none; /* Caché par défaut - visible seulement sur mobile */
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 992px) {
+    .mobile-menu-btn {
+        display: flex; /* Visible seulement sur mobile/tablette */
+    }
+}

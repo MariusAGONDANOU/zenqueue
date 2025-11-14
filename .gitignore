@@ -1,0 +1,70 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Cache and logs
+*.log
+*.tmp
+*.temp
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+/phpunit.xml
+
+# Debugging
+/debug.log
+
+# Local development
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Cache directories
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+
+# Uploaded files
+/storage/app/public/
+
+# Compiled assets
+/public/hot
+/public/storage
+
+# Development environment
+/.env
+/.env.local
+/.env.*.local
+
+# Build directory
+/build/
+
+# IDE specific files
+.idea/
+.vscode/
+*.sublime-*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
